@@ -39,22 +39,36 @@ Adelheid is grounded in:
 
 ## 🚧 Project Status
 
-🔬 Currently in **Phase 1**:  
-- Prompt engineering for text-based fallacy detection  
-- MVP Web prototype in progress  
+✅ **Phase 1 MVP is now available!**
+- Text-based fallacy detection implemented
+- Web application with React frontend
+- FastAPI backend with GPT-4 integration
+- Real-time analysis of political discourse
 
-Next up:  
-- Integration of Whisper API  
-- UX prototype for live stream annotation  
+**[📚 Installation Guide](SETUP.md)** - Get started in 5 minutes
+
+Next up:
+- Integration of Whisper API (Phase 2)
+- Audio streaming with real-time transcript
+- UX prototype for live stream annotation
 
 ---
 
 ## 🤖 Tech Stack
 
-- GPT-4 & GPT-4 Turbo (via OpenAI API)
-- Whisper for transcription
-- Python + FastAPI (backend)
-- React or SvelteKit (frontend)
+**Backend:**
+- Python 3.9+
+- FastAPI for REST API
+- OpenAI GPT-4 Turbo for analysis
+- Pydantic for data validation
+
+**Frontend:**
+- React 18 with Vite
+- Axios for API communication
+- Modern CSS with responsive design
+
+**Future phases:**
+- Whisper API for audio transcription
 - Optional: macOS + Android app builds for native streaming
 
 ---
@@ -68,11 +82,17 @@ You are free to use, modify, and contribute. Please cite the project and avoid u
 
 ## 🧭 Roadmap
 
-- [ ] MVP with fallacy detection in text
-- [ ] Audio streaming with real-time transcript + annotation
-- [ ] Video overlay support (OBS + desktop capture)
-- [ ] X / Twitter monitoring bot + dashboard
+- [x] **MVP with fallacy detection in text** (Phase 1 - Complete)
+  - [x] Backend API with FastAPI
+  - [x] GPT-4 powered analysis
+  - [x] React web interface
+  - [x] Multi-language support (FR/EN)
+- [ ] Audio streaming with real-time transcript + annotation (Phase 2)
+- [ ] Video overlay support (OBS + desktop capture) (Phase 3)
+- [ ] X / Twitter monitoring bot + dashboard (Phase 4)
 - [ ] Dataset of annotated fallacies for fine-tuning
+- [ ] User authentication and history
+- [ ] Export functionality (PDF, JSON)
 
 ---
 
