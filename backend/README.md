@@ -2,6 +2,10 @@
 
 FastAPI backend for fallacy and bias detection in political discourse.
 
+Supports multiple LLM providers: OpenAI, Claude, Ollama, LM Studio, HuggingFace, and Qwen.
+
+**📖 [LLM Providers Guide](LLM_PROVIDERS.md)** - Complete guide for all supported providers
+
 ## Setup
 
 1. Create a virtual environment:
@@ -18,7 +22,8 @@ pip install -r requirements.txt
 3. Configure environment:
 ```bash
 cp .env.example .env
-# Edit .env and add your OpenAI API key
+# Edit .env and configure your LLM provider (OpenAI, Claude, Ollama, etc.)
+# See LLM_PROVIDERS.md for detailed setup instructions
 ```
 
 4. Run the server:
@@ -31,7 +36,8 @@ python -m uvicorn backend.app.main:app --reload --host 0.0.0.0 --port 8000
 
 - `GET /` - API information
 - `GET /health` - Health check
-- `POST /analyze` - Analyze text for fallacies and biases
+- `GET /providers` - List available LLM providers
+- `POST /analyze` - Analyze text for fallacies and biases (supports optional `provider` parameter)
 - `GET /fallacies` - List of detectable fallacy types
 
 ## Testing

@@ -9,11 +9,19 @@ It empowers citizens, journalists, and educators with an AI-powered lens to deco
 
 ## 🎯 What does Adelheid do?
 
-Adelheid uses **OpenAI models (GPT-4, Whisper)** to detect:
+Adelheid uses **LLM models** to detect:
 - 🧱 Logical fallacies (e.g. ad hominem, slippery slope, strawman)
 - 🎯 Persuasive strategies (framing, false dilemmas, appeals to authority)
 - 🧠 Cognitive biases (anchoring, halo effect, conformity bias)
 - 💬 Ideological drift and manipulation over time
+
+**Supported LLM Providers:**
+- ☁️ OpenAI (GPT-4, GPT-3.5)
+- ☁️ Claude (Anthropic)
+- 💻 Ollama (Local models)
+- 💻 LM Studio (Local models)
+- ☁️ HuggingFace Inference API
+- ☁️ Qwen (Alibaba Cloud)
 
 Adelheid works in four phases:
 
@@ -59,13 +67,15 @@ Next up:
 **Backend:**
 - Python 3.9+
 - FastAPI for REST API
-- OpenAI GPT-4 Turbo for analysis
+- Multi-provider LLM support (OpenAI, Claude, Ollama, LM Studio, HuggingFace, Qwen)
 - Pydantic for data validation
+- **[📖 LLM Providers Guide](backend/LLM_PROVIDERS.md)**
 
 **Frontend:**
 - React 18 with Vite
 - Axios for API communication
 - Modern CSS with responsive design
+- LLM provider selection in UI
 
 **Future phases:**
 - Whisper API for audio transcription
@@ -84,9 +94,10 @@ You are free to use, modify, and contribute. Please cite the project and avoid u
 
 - [x] **MVP with fallacy detection in text** (Phase 1 - Complete)
   - [x] Backend API with FastAPI
-  - [x] GPT-4 powered analysis
+  - [x] LLM-powered analysis
   - [x] React web interface
   - [x] Multi-language support (FR/EN)
+  - [x] Multi-provider LLM support (6 providers)
 - [ ] Audio streaming with real-time transcript + annotation (Phase 2)
 - [ ] Video overlay support (OBS + desktop capture) (Phase 3)
 - [ ] X / Twitter monitoring bot + dashboard (Phase 4)

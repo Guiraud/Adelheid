@@ -9,9 +9,9 @@ const api = axios.create({
   },
 });
 
-export const analyzeText = async (text, language = 'fr') => {
+export const analyzeText = async (text, language = 'fr', provider = null) => {
   try {
-    const response = await api.post('/analyze', { text, language });
+    const response = await api.post('/analyze', { text, language, provider });
     return response.data;
   } catch (error) {
     if (error.response) {
@@ -28,6 +28,16 @@ export const getFallacyTypes = async () => {
   } catch (error) {
     console.error('Failed to fetch fallacy types:', error);
     return [];
+  }
+};
+
+export const getProviders = async () => {
+  try {
+    const response = await api.get('/providers');
+    return response.data;
+  } catch (error) {
+    console.error('Failed to fetch providers:', error);
+    return { providers: {}, current: 'openai' };
   }
 };
 

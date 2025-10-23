@@ -1,14 +1,29 @@
-import { useState } from 'react'
-import { analyzeText } from './services/api'
+import { useState, useEffect } from 'react'
+import { analyzeText, getProviders } from './services/api'
 import AnalysisInput from './components/AnalysisInput'
 import AnalysisResults from './components/AnalysisResults'
 
 function App() {
   const [text, setText] = useState('')
   const [language, setLanguage] = useState('fr')
+  const [provider, setProvider] = useState(null)
+  const [providers, setProviders] = useState({})
   const [loading, setLoading] = useState(false)
   const [results, setResults] = useState(null)
   const [error, setError] = useState(null)
+
+  // Load available providers on mount
+  useEffect(() => {
+    const loadProviders = async () => {
+      const data = await getProviders()
+      setProviders(data.providers || {})
+      // Set default provider to current from backend
+      if (data.current) {
+        setProvider(data.current)
+      }
+    }
+    loadProviders()
+  }, [])
 
   const handleAnalyze = async () => {
     if (!text.trim() || text.trim().length < 10) {
@@ -21,7 +36,7 @@ function App() {
     setResults(null)
 
     try {
-      const data = await analyzeText(text, language)
+      const data = await analyzeText(text, language, provider)
       setResults(data)
     } catch (err) {
       setError(err.message)
@@ -48,6 +63,9 @@ function App() {
         setText={setText}
         language={language}
         setLanguage={setLanguage}
+        provider={provider}
+        setProvider={setProvider}
+        providers={providers}
         loading={loading}
         onAnalyze={handleAnalyze}
         onClear={handleClear}

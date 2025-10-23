@@ -9,6 +9,7 @@ from typing import List, Optional
 import os
 
 from app.analysis_service import AnalysisService
+from app.llm_providers import get_available_providers
 
 app = FastAPI(
     title="Adelheid API",
@@ -32,6 +33,7 @@ analysis_service = AnalysisService()
 class AnalysisRequest(BaseModel):
     text: str
     language: Optional[str] = "fr"
+    provider: Optional[str] = None  # Optional LLM provider override
 
 
 class Fallacy(BaseModel):
@@ -101,13 +103,30 @@ async def analyze_text(request: AnalysisRequest):
         )
 
     try:
-        result = await analysis_service.analyze(request.text, request.language)
+        result = await analysis_service.analyze(
+            request.text,
+            request.language,
+            provider_override=request.provider
+        )
         return result
     except Exception as e:
         raise HTTPException(
             status_code=500,
             detail=f"Analysis failed: {str(e)}"
         )
+
+
+@app.get("/providers")
+async def get_llm_providers():
+    """Get list of available LLM providers"""
+    providers = get_available_providers()
+    current_provider = os.getenv("LLM_PROVIDER", "openai")
+
+    return {
+        "providers": providers,
+        "current": current_provider,
+        "description": "Available LLM providers for fallacy detection"
+    }
 
 
 @app.get("/fallacies")

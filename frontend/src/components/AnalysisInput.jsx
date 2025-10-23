@@ -1,21 +1,50 @@
 import React from 'react'
 
-function AnalysisInput({ text, setText, language, setLanguage, loading, onAnalyze, onClear }) {
+function AnalysisInput({
+  text,
+  setText,
+  language,
+  setLanguage,
+  provider,
+  setProvider,
+  providers,
+  loading,
+  onAnalyze,
+  onClear
+}) {
   return (
     <div className="card">
       <h2>Texte à analyser</h2>
 
-      <div className="language-selector">
-        <label htmlFor="language">Langue : </label>
-        <select
-          id="language"
-          value={language}
-          onChange={(e) => setLanguage(e.target.value)}
-          disabled={loading}
-        >
-          <option value="fr">Français</option>
-          <option value="en">English</option>
-        </select>
+      <div style={{ display: 'flex', gap: '20px', marginBottom: '15px', flexWrap: 'wrap' }}>
+        <div className="language-selector">
+          <label htmlFor="language">Langue : </label>
+          <select
+            id="language"
+            value={language}
+            onChange={(e) => setLanguage(e.target.value)}
+            disabled={loading}
+          >
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+
+        <div className="language-selector">
+          <label htmlFor="provider">Modèle LLM : </label>
+          <select
+            id="provider"
+            value={provider || ''}
+            onChange={(e) => setProvider(e.target.value)}
+            disabled={loading}
+          >
+            {Object.entries(providers).map(([key, info]) => (
+              <option key={key} value={key}>
+                {info.display_name || key} {info.is_local ? '(Local)' : ''}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <textarea

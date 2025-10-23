@@ -6,7 +6,15 @@ This guide will help you set up and run the Adelheid MVP locally.
 
 - Python 3.9+ (for backend)
 - Node.js 18+ (for frontend)
-- An OpenAI API key ([get one here](https://platform.openai.com/api-keys))
+- **Choose one LLM provider:**
+  - OpenAI API key ([get one here](https://platform.openai.com/api-keys))
+  - Claude API key ([get one here](https://console.anthropic.com/))
+  - Ollama installed locally ([download here](https://ollama.ai/))
+  - LM Studio installed locally ([download here](https://lmstudio.ai/))
+  - HuggingFace API key ([get one here](https://huggingface.co/settings/tokens))
+  - Qwen/Alibaba Cloud API key ([get one here](https://dashscope.aliyun.com/))
+
+**📖 For detailed provider setup, see [LLM Providers Guide](backend/LLM_PROVIDERS.md)**
 
 ## Quick Start
 
@@ -33,14 +41,37 @@ cp .env.example .env
 # Edit .env and add your OpenAI API key
 ```
 
-Edit the `.env` file:
+Edit the `.env` file to configure your chosen LLM provider:
+
+**Option 1: OpenAI (Default)**
 ```
+LLM_PROVIDER=openai
 OPENAI_API_KEY=your_actual_api_key_here
 OPENAI_MODEL=gpt-4-turbo-preview
-HOST=0.0.0.0
-PORT=8000
-ENVIRONMENT=development
 ```
+
+**Option 2: Claude**
+```
+LLM_PROVIDER=claude
+CLAUDE_API_KEY=your_claude_api_key_here
+CLAUDE_MODEL=claude-3-5-sonnet-20241022
+```
+
+**Option 3: Ollama (Local - Free!)**
+```
+LLM_PROVIDER=ollama
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODEL=llama3.1
+```
+
+**Option 4: LM Studio (Local - Free!)**
+```
+LLM_PROVIDER=lmstudio
+LMSTUDIO_BASE_URL=http://localhost:1234/v1
+LMSTUDIO_MODEL=local-model
+```
+
+See [LLM Providers Guide](backend/LLM_PROVIDERS.md) for HuggingFace and Qwen setup.
 
 ### 2. Frontend Setup
 

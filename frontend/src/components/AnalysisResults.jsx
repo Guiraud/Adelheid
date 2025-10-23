@@ -15,6 +15,18 @@ function AnalysisResults({ results }) {
 
   return (
     <div>
+      {/* Provider info */}
+      {results.provider && (
+        <div style={{
+          fontSize: '0.85rem',
+          color: 'var(--text-light)',
+          marginBottom: '10px',
+          textAlign: 'center'
+        }}>
+          Analysé avec: {results.provider.model || results.provider.provider}
+        </div>
+      )}
+
       {/* Score global */}
       <div className="score-display" style={{ background: `linear-gradient(135deg, ${getScoreColor(results.overall_score)} 0%, ${getScoreColor(results.overall_score)}dd 100%)` }}>
         <h2>Score de qualité argumentative</h2>
