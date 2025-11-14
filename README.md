@@ -45,20 +45,40 @@ Adelheid is grounded in:
 
 ---
 
+## 🚀 Live Demo
+
+**Production App**: [https://adelheid.newsforge.app](https://adelheid.newsforge.app)
+
+Try it now - analyze political discourse in real-time!
+
+---
+
 ## 🚧 Project Status
 
-✅ **Phase 1 MVP is now available!**
-- Text-based fallacy detection implemented
-- Web application with React frontend
-- FastAPI backend with GPT-4 integration
-- Real-time analysis of political discourse
+✅ **Phase 1 MVP - Production Ready!**
 
-**[📚 Installation Guide](SETUP.md)** - Get started in 5 minutes
+**Implemented Features:**
+- ✅ Text-based fallacy detection
+- ✅ Multi-provider LLM support (6 providers)
+- ✅ React web application
+- ✅ FastAPI backend with caching
+- ✅ Rate limiting & abuse prevention
+- ✅ Export results (JSON/TXT)
+- ✅ Analysis history (localStorage)
+- ✅ Docker deployment ready
+- ✅ Production-grade security (CORS, HTTPS, etc.)
+- ✅ Example texts for quick testing
+- ✅ Multi-language support (FR/EN)
 
-Next up:
-- Integration of Whisper API (Phase 2)
-- Audio streaming with real-time transcript
-- UX prototype for live stream annotation
+**Documentation:**
+- **[📚 Setup Guide](SETUP.md)** - Local development in 5 minutes
+- **[🚀 Deployment Guide](DEPLOYMENT.md)** - Production deployment
+- **[🤖 LLM Providers Guide](backend/LLM_PROVIDERS.md)** - All 6 providers explained
+
+**Next Phases:**
+- Phase 2: Audio streaming with real-time transcript
+- Phase 3: Video overlay support (OBS + desktop capture)
+- Phase 4: Social media tracking (Twitter/X monitoring)
 
 ---
 
@@ -92,18 +112,50 @@ You are free to use, modify, and contribute. Please cite the project and avoid u
 
 ## 🧭 Roadmap
 
-- [x] **MVP with fallacy detection in text** (Phase 1 - Complete)
+### ✅ Phase 1 - Text Analysis MVP (COMPLETED)
   - [x] Backend API with FastAPI
-  - [x] LLM-powered analysis
+  - [x] LLM-powered analysis with 6 providers
   - [x] React web interface
   - [x] Multi-language support (FR/EN)
-  - [x] Multi-provider LLM support (6 providers)
-- [ ] Audio streaming with real-time transcript + annotation (Phase 2)
-- [ ] Video overlay support (OBS + desktop capture) (Phase 3)
-- [ ] X / Twitter monitoring bot + dashboard (Phase 4)
-- [ ] Dataset of annotated fallacies for fine-tuning
-- [ ] User authentication and history
-- [ ] Export functionality (PDF, JSON)
+  - [x] Caching system to reduce costs
+  - [x] Rate limiting for abuse prevention
+  - [x] Export functionality (JSON, TXT)
+  - [x] Analysis history (localStorage)
+  - [x] Docker deployment configuration
+  - [x] Production deployment (adelheid.newsforge.app)
+  - [x] Example texts for quick testing
+  - [x] Comprehensive documentation
+
+### 📅 Phase 2 - Audio Analysis (Planned)
+- [ ] Whisper API integration for transcription
+- [ ] Real-time audio streaming analysis
+- [ ] Radio/podcast fallacy detection
+- [ ] Audio file upload support
+- [ ] Timeline visualization of fallacies
+
+### 📅 Phase 3 - Video Analysis (Planned)
+- [ ] Live video transcription
+- [ ] OBS overlay plugin
+- [ ] Desktop capture support
+- [ ] Real-time fallacy highlighting in videos
+- [ ] YouTube/Twitch integration
+
+### 📅 Phase 4 - Social Media Monitoring (Planned)
+- [ ] Twitter/X monitoring bot
+- [ ] Real-time political discourse tracking
+- [ ] Trend analysis dashboard
+- [ ] Politician fallacy profiles
+- [ ] Public API for researchers
+
+### 🔮 Future Enhancements
+- [ ] User authentication & cloud history
+- [ ] PDF export with visualizations
+- [ ] Mobile apps (iOS/Android)
+- [ ] Dataset of annotated fallacies
+- [ ] Fine-tuned model for fallacy detection
+- [ ] Browser extension
+- [ ] Community voting on analyses
+- [ ] Multi-user collaboration features
 
 ---
 

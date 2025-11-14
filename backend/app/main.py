@@ -2,7 +2,7 @@
 Adelheid - Fallacy Detection API
 Main FastAPI application
 """
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Optional
@@ -10,24 +10,36 @@ import os
 
 from app.analysis_service import AnalysisService
 from app.llm_providers import get_available_providers
+from app.cache import AnalysisCache
+from app.rate_limiter import RateLimiter
 
 app = FastAPI(
     title="Adelheid API",
     description="Detect fallacies, manipulative rhetoric, and cognitive biases in political discourse",
-    version="1.0.0"
+    version="2.0.0"
 )
 
 # CORS middleware for frontend communication
+ALLOWED_ORIGINS = os.getenv(
+    "ALLOWED_ORIGINS",
+    "http://localhost:3000,http://localhost:5173,https://adelheid.newsforge.app"
+).split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:5173"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Initialize analysis service
+# Initialize services
 analysis_service = AnalysisService()
+cache = AnalysisCache(cache_dir=os.getenv("CACHE_DIR", "cache"), ttl_hours=24)
+rate_limiter = RateLimiter(
+    requests_per_minute=int(os.getenv("RATE_LIMIT_PER_MINUTE", "10")),
+    requests_per_hour=int(os.getenv("RATE_LIMIT_PER_HOUR", "100"))
+)
 
 
 class AnalysisRequest(BaseModel):
@@ -66,6 +78,7 @@ class AnalysisResponse(BaseModel):
     persuasive_strategies: List[PersuasiveStrategy]
     overall_score: int
     recommendations: List[str]
+    cached: Optional[bool] = False
 
 
 @app.get("/")
@@ -73,42 +86,84 @@ async def root():
     """API root endpoint"""
     return {
         "name": "Adelheid API",
-        "version": "1.0.0",
+        "version": "2.0.0",
         "status": "running",
-        "description": "Fallacy and bias detection in political discourse"
+        "description": "Fallacy and bias detection in political discourse",
+        "documentation": "/docs"
     }
 
 
 @app.get("/health")
 async def health_check():
     """Health check endpoint"""
-    return {"status": "healthy"}
+    return {
+        "status": "healthy",
+        "cache_stats": cache.get_stats()
+    }
 
 
 @app.post("/analyze", response_model=AnalysisResponse)
-async def analyze_text(request: AnalysisRequest):
+async def analyze_text(request: AnalysisRequest, http_request: Request):
     """
     Analyze text for fallacies, biases, and persuasive strategies
 
     Args:
         request: Analysis request containing text and optional language
+        http_request: HTTP request object for rate limiting
 
     Returns:
         Detailed analysis with detected fallacies, biases, and strategies
     """
+    # Get client info for rate limiting
+    client_ip = http_request.client.host if http_request.client else "unknown"
+    user_agent = http_request.headers.get("user-agent", "")
+
+    # Check rate limit
+    allowed, message, retry_after = rate_limiter.check_rate_limit(client_ip, user_agent)
+    if not allowed:
+        raise HTTPException(
+            status_code=429,
+            detail=message,
+            headers={"Retry-After": str(retry_after)}
+        )
+
+    # Validate input
     if not request.text or len(request.text.strip()) < 10:
         raise HTTPException(
             status_code=400,
             detail="Text must be at least 10 characters long"
         )
 
+    # Check if text is too long (prevent abuse)
+    if len(request.text) > 50000:
+        raise HTTPException(
+            status_code=400,
+            detail="Text is too long (max 50,000 characters)"
+        )
+
+    # Get provider
+    provider = request.provider or analysis_service.provider_name
+
+    # Check cache first
+    cached_result = cache.get(request.text, request.language, provider)
+    if cached_result:
+        cached_result["cached"] = True
+        return cached_result
+
+    # Perform analysis
     try:
         result = await analysis_service.analyze(
             request.text,
             request.language,
             provider_override=request.provider
         )
+
+        # Cache the result
+        cache.set(request.text, result, request.language, provider)
+
+        result["cached"] = False
         return result
+
     except Exception as e:
         raise HTTPException(
             status_code=500,
@@ -144,6 +199,40 @@ async def get_fallacy_types():
             {"type": "hasty_generalization", "name": "Hasty Generalization", "description": "Drawing conclusions from insufficient evidence"},
             {"type": "red_herring", "name": "Red Herring", "description": "Introducing irrelevant information to divert attention"},
             {"type": "circular_reasoning", "name": "Circular Reasoning", "description": "Using the conclusion as a premise"}
+        ]
+    }
+
+
+@app.get("/rate-limit")
+async def get_rate_limit(request: Request):
+    """Get rate limit status for current client"""
+    client_ip = request.client.host if request.client else "unknown"
+    user_agent = request.headers.get("user-agent", "")
+
+    remaining = rate_limiter.get_remaining(client_ip, user_agent)
+    return remaining
+
+
+@app.get("/examples")
+async def get_examples():
+    """Get example texts for analysis"""
+    return {
+        "examples": [
+            {
+                "title": "Discours manipulateur (Français)",
+                "language": "fr",
+                "text": "Tous les experts disent que cette politique est dangereuse. Si nous l'adoptons, c'est la fin de notre économie. Mon adversaire ne comprend rien - après tout, il n'a jamais dirigé d'entreprise. C'est simple : soit vous êtes avec nous, soit vous êtes contre la France."
+            },
+            {
+                "title": "Manipulative Speech (English)",
+                "language": "en",
+                "text": "Everyone knows this policy will destroy our country. My opponent is clearly unqualified - they've never run a business. If we let them win, it's the beginning of the end. You're either with us or against progress."
+            },
+            {
+                "title": "Débat politique avec sophismes",
+                "language": "fr",
+                "text": "Cette réforme est nécessaire car tout le monde la soutient. Les sondages montrent que 51% des gens sont pour, donc c'est forcément la bonne décision. Ceux qui s'y opposent sont soit mal informés, soit ont des intérêts cachés."
+            }
         ]
     }
 

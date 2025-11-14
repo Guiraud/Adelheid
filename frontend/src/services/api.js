@@ -41,6 +41,16 @@ export const getProviders = async () => {
   }
 };
 
+export const getExamples = async () => {
+  try {
+    const response = await api.get('/examples');
+    return response.data.examples;
+  } catch (error) {
+    console.error('Failed to fetch examples:', error);
+    return [];
+  }
+};
+
 export const checkHealth = async () => {
   try {
     const response = await api.get('/health');

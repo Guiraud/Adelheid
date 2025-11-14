@@ -1,4 +1,5 @@
 import React from 'react'
+import { exportAsJSON, exportAsText } from '../services/storage'
 
 function AnalysisResults({ results }) {
   const getSeverityBadge = (severity) => {
@@ -15,17 +16,62 @@ function AnalysisResults({ results }) {
 
   return (
     <div>
-      {/* Provider info */}
-      {results.provider && (
-        <div style={{
-          fontSize: '0.85rem',
-          color: 'var(--text-light)',
-          marginBottom: '10px',
-          textAlign: 'center'
-        }}>
-          Analysé avec: {results.provider.model || results.provider.provider}
+      {/* Export buttons and metadata */}
+      <div style={{
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginBottom: '15px',
+        flexWrap: 'wrap',
+        gap: '10px'
+      }}>
+        <div style={{ fontSize: '0.85rem', color: 'var(--text-light)' }}>
+          {results.provider && (
+            <span>
+              Modèle: {results.provider.model || results.provider.provider}
+            </span>
+          )}
+          {results.cached && (
+            <span style={{
+              marginLeft: '10px',
+              padding: '2px 8px',
+              backgroundColor: 'var(--success)',
+              color: 'white',
+              borderRadius: '4px',
+              fontSize: '0.75rem'
+            }}>
+              ⚡ Depuis cache
+            </span>
+          )}
         </div>
-      )}
+
+        <div style={{ display: 'flex', gap: '10px' }}>
+          <button
+            className="btn"
+            onClick={() => exportAsText(results)}
+            style={{
+              backgroundColor: 'var(--secondary)',
+              color: 'white',
+              padding: '8px 16px',
+              fontSize: '0.85rem'
+            }}
+          >
+            📄 Exporter TXT
+          </button>
+          <button
+            className="btn"
+            onClick={() => exportAsJSON(results)}
+            style={{
+              backgroundColor: 'var(--primary)',
+              color: 'white',
+              padding: '8px 16px',
+              fontSize: '0.85rem'
+            }}
+          >
+            💾 Exporter JSON
+          </button>
+        </div>
+      </div>
 
       {/* Score global */}
       <div className="score-display" style={{ background: `linear-gradient(135deg, ${getScoreColor(results.overall_score)} 0%, ${getScoreColor(results.overall_score)}dd 100%)` }}>
